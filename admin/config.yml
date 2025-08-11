@@ -1,0 +1,38 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets"
+public_folder: "assets"
+
+collections:
+  - name: "works"
+    label: "作品集"
+    folder: "content/works"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "標題", name: "title", widget: "string" }
+      - { label: "說明", name: "desc", widget: "text" }
+      - { label: "圖片", name: "img", widget: "image" }
+      - { label: "連結", name: "link", widget: "string" }
+
+  - name: "pages"
+    label: "頁面設定"
+    files:
+      - file: "content/home.md"
+        label: "首頁"
+        name: "home"
+        fields:
+          - { label: "自我介紹標題", name: "title", widget: "string" }
+          - { label: "自我介紹內容", name: "desc", widget: "text" }
+      - file: "content/resume.md"
+        label: "履歷下載"
+        name: "resume"
+        fields:
+          - { label: "履歷連結", name: "resume_link", widget: "file" }
+      - file: "content/contact.md"
+        label: "聯絡資訊"
+        name: "contact"
+        fields:
+          - { label: "Email", name: "email", widget: "string" }
